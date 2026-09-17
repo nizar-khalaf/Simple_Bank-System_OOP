@@ -8,6 +8,7 @@
 #include "clsWithdrawScreen.h"
 #include "clsTotalBalancesScreen.h"
 #include "clsTransferScreen.h"
+#include "clsTransferLogScreen.h"
 
 
 
@@ -29,7 +30,6 @@ private:
         short Choice = clsInputValidate::ReadShortNumberBetween(1, 6, "\nPlease Enter Number between 1 to 6 >> ");
         return Choice;
     }
-
 
     static void _ShowDepositScreen()
     {
@@ -57,7 +57,8 @@ private:
 
     static void _ShowTransferLogScreeen()
     {
-        cout << "\nTransfer Log will be here.\n";
+        //  cout << "\nTransfer Log will be here.\n";
+        clsShowTransferLogScreen::ShowTransferLogScreen();
     }
 
     static void _GoBackToTransactionsMenue()

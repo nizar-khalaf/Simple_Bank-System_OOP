@@ -7,6 +7,7 @@
 #include <vector>
 #include <fstream>
 #include "clsDate.h"
+#include "clsUtil.h"
 
 
 using namespace std;
@@ -38,24 +39,11 @@ private:
 			vUserData[2],
 			vUserData[3],
 			vUserData[4],
-			vUserData[5],
+			clsUtil::DecryptText(vUserData[5], 10),
 			stoi(vUserData[6]));
 			
 	}
-
-	struct stLoginRegisterRecord;
-	static stLoginRegisterRecord _ConvertLoginRegisterLineToRecord(string Line, string Seperator = "#//#")
-	{
-		stLoginRegisterRecord stLoginRegisterDataLine;
-
-		vector <string> DataLine = clsString::Split(Line, Seperator);
-		stLoginRegisterDataLine.DateTime = DataLine[0];
-		stLoginRegisterDataLine.UserName = DataLine[1];
-		stLoginRegisterDataLine.Password = DataLine[2];
-		stLoginRegisterDataLine.Permissions = stoi(DataLine[3]);
-		return stLoginRegisterDataLine;
-	}
-
+	
 	static vector <clsUser> _LoadUsersDataFromFile()
 	{
 		vector <clsUser> _vUsers;
@@ -94,7 +82,7 @@ private:
 		_UserData += User.Email + Seperator;
 		_UserData += User.Phone + Seperator;
 		_UserData += User._UserName + Seperator;
-		_UserData += User._Password + Seperator;
+		_UserData += clsUtil::EncryptText(User._Password, 10) + Seperator;
 		_UserData += to_string(User._Permissions);
 
 		return _UserData;
@@ -161,18 +149,30 @@ private:
 
 	}
 
+	struct stLoginRegisterRecord;
+	static stLoginRegisterRecord _ConvertLoginRegisterLineToRecord(string Line, string Seperator = "#//#")
+	{
+		stLoginRegisterRecord stLoginRegisterDataLine;
+
+		vector <string> DataLine = clsString::Split(Line, Seperator);
+		stLoginRegisterDataLine.DateTime = DataLine[0];
+		stLoginRegisterDataLine.UserName = DataLine[1];
+		stLoginRegisterDataLine.Password = clsUtil::DecryptText(DataLine[2], 10);
+		stLoginRegisterDataLine.Permissions = stoi(DataLine[3]);
+		return stLoginRegisterDataLine;
+	}
+
 	string _ConverLoginRegisterRecordToLine(string Seperator = "#//#")
 	{
 		string _LoginRecord = "";
 
 		_LoginRecord += clsDate::GetSystemDateTimeString() + Seperator;
 		_LoginRecord += UserName + Seperator;
-		_LoginRecord += Password + Seperator;
+		_LoginRecord += clsUtil::EncryptText(Password, 10) + Seperator;
 		_LoginRecord += to_string(Permissions);
 
 		return _LoginRecord;
 	}
-
 
 public:
 

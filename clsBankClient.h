@@ -170,6 +170,24 @@ private:
         }
     }
 
+    struct stTransferLogRecord;
+    static stTransferLogRecord _ConvertTransferLogLineToRecord(string Line, string Seperator = "#//#")
+    {
+        stTransferLogRecord TransferLogRecord;
+
+        vector <string> vTransferLogLine = clsString::Split(Line, Seperator);
+        TransferLogRecord.DateTime = vTransferLogLine[0];
+        TransferLogRecord.SourceAccountNumber = vTransferLogLine[1];
+        TransferLogRecord.DestinationAccountNumber = vTransferLogLine[2];
+        TransferLogRecord.Amount = stod(vTransferLogLine[3]);
+        TransferLogRecord.srcBalanceAfter = stod(vTransferLogLine[4]);
+        TransferLogRecord.destBalanceAfter = stod(vTransferLogLine[5]);
+        TransferLogRecord.UserName = vTransferLogLine[6];
+
+        return TransferLogRecord;
+        
+    }
+
     static clsBankClient _GetEmptyClientObject()
     {
         return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", 0);
@@ -177,6 +195,16 @@ private:
 
 public:
 
+    struct stTransferLogRecord
+    {
+        string DateTime;
+        string SourceAccountNumber;
+        string DestinationAccountNumber;
+        double Amount;
+        double srcBalanceAfter;
+        double destBalanceAfter;
+        string UserName;
+    };
 
     clsBankClient(enMode Mode, string FirstName, string LastName,
                   string Email, string Phone, string AccountNumber, string PinCode,
@@ -411,5 +439,32 @@ public:
         return true;
     }
 
+    static vector <stTransferLogRecord> GetTransferLogList()
+    {
+        vector <stTransferLogRecord> vTransferLogRecord;
 
+        fstream MyFile;
+        MyFile.open("TransferLog.txt", ios::in);        //read mode
+
+        if (MyFile.is_open())
+        {
+            string DataLine;
+            stTransferLogRecord TransferLogRecord;
+
+            while (getline(MyFile, DataLine))
+            {
+                if (DataLine.empty())
+                {
+                    continue;
+                }
+
+                TransferLogRecord = _ConvertTransferLogLineToRecord(DataLine);
+                vTransferLogRecord.push_back(TransferLogRecord);
+            }
+
+            MyFile.close();
+        }
+
+        return vTransferLogRecord;
+    }
 };

@@ -1,3 +1,2 @@
-Nizar#//#Khalaf#//#nizar@gmail.com#//#000 000 00 00#//#Admin#//#1234#//#-1
-koko#//#koko#//#koko@gmail.com#//#000 000 00 00#//#user2#//#1234#//#-1
-john#//#john#//#john@gmail.com#//#000 000 22 44#//#User1#//#1234#//#17
+Nizar#//#Khalaf#//#nizar@gmail.com#//#000 000 00 00#//#Admin#//#;<=>#//#-1
+John#//#Joe#//#joe@gmail.com#//#000 000 12 34#//#User1#//#=<;:#//#17
