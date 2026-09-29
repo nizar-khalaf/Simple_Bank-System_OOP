@@ -194,6 +194,7 @@ public:
 		pTransactions = 32,
 		pManageUsers = 64,
 		pLoginRegister = 128,
+		pCurrencyExchange = 256,
 		pFullAccess = -1
 	};
 

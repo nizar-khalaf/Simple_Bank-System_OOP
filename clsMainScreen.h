@@ -10,6 +10,7 @@
 #include "clsTransactionScreen.h"
 #include "clsManageUsersScreen.h"
 #include "clsLoginRegisterScreen.h"
+#include "clsCurrencyMainScreen.h"
 #include "Global.h"
 #include <iomanip>
 
@@ -25,14 +26,14 @@ private:
     {
         eListClients = 1, eAddNewClient = 2, eDeleteClient = 3,
         eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6,
-        eManageUsers = 7, eLoginRegister = 8 ,eExit = 9
+        eManageUsers = 7, eLoginRegister = 8, eCurrencyExchange = 9 ,eExit = 10
     };
 
     static short _ReadMainMenueOption()
     {
-        cout << "\nChoose what do you want to do? [1 to 9] >> ";
+        cout << "\nChoose what do you want to do? [1 to 10] >> ";
        
-        short Choice = clsInputValidate::ReadShortNumberBetween(1, 9, "\nPlease Enter a Number between 1 to 9 >> ");
+        short Choice = clsInputValidate::ReadShortNumberBetween(1, 10, "\nPlease Enter a Number between 1 to 10 >> ");
         return Choice;
     }
 
@@ -89,6 +90,12 @@ private:
     static void _ShowLoginRegisterScreeen()
     {
         clsLoginRegisterScreen::ShowLoginRegisterScreen();
+    }
+
+    static void _ShowCurrencyExchangeScreen()
+    {
+        //cout << "\nCurrency exchange will be here...\n";
+        clsCurrencyMainScreen::ShowCurrencyExchangeScreen();
     }
 
     static void _Logout()
@@ -150,6 +157,14 @@ private:
             _GoBackToMainMenue();
             break;
         }
+        case enMainMenueOptions::eCurrencyExchange:
+        {
+            system("cls");
+            _ShowCurrencyExchangeScreen();
+            _GoBackToMainMenue();
+            break;
+
+        }
         case enMainMenueOptions::eExit:
             system("cls");
             _Logout();
@@ -178,7 +193,8 @@ public:
         cout << setw(37) << left << "" << "\t[6] Transactions.\n";
         cout << setw(37) << left << "" << "\t[7] Manage Users.\n";
         cout << setw(37) << left << "" << "\t[8] Login Register.\n";
-        cout << setw(37) << left << "" << "\t[9] Logout.\n";
+        cout << setw(37) << left << "" << "\t[9] Currency Exchange.\n";
+        cout << setw(37) << left << "" << "\t[10] Logout.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
         _PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOption());

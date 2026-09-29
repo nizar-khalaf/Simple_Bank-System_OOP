@@ -5,6 +5,7 @@
 #include "Global.h"
 #include "clsUser.h"
 #include "clsMainScreen.h"
+#include <conio.h>
 
 
 
@@ -21,13 +22,14 @@ private:
 		short Trials = 3;
 		bool LoginFaild = false;
 		string UserName, Password;
+		char ch;
 
 		do
 		{
 			if (LoginFaild)
 			{
 				Trials--;
-				cout << "\n[X] Invalid User Name or Password.\n";
+				cout << "\n\n[X] Invalid User Name or Password.\n";
 				cout << "[-] You have " << Trials << " Trials to login.\n";
 			}
 
@@ -41,8 +43,28 @@ private:
 			cout << "\n>> Enter User Name: ";
 			cin >> UserName;
 
-			cout << ">> Enter the Password: ";
-			cin >> Password;
+			cout << "\n>> Enter your Password: ";
+			ch = _getch();
+
+			while (ch != 13) // character 13 is enter
+			{
+				if (ch == 8) // character 8 is backspace
+				{
+					if (Password.length() > 0)
+					{
+						cout << "\b \b";	// Erase the last character from the console
+						Password.pop_back();	 // Remove the last character from the password
+
+					}
+				}
+				else
+				{
+					Password.push_back(ch);
+					cout << '*';
+				}
+				ch = _getch();
+			}
+			
 
 			CurrentUser = clsUser::Find(UserName, Password);
 			LoginFaild = CurrentUser.IsEmpty();

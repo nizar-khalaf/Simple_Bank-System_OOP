@@ -1,7 +1,6 @@
 #include <iostream>
 #include "clsLoginScreen.h"
-#include "clsTransferScreen.h"
-#include "clsBankClient.h"
+
 
 
 using namespace std;
@@ -17,8 +16,6 @@ int main()
 			break;
 		}
 	}
-
-	
 
 	//system("pause>0");
 	return 0;

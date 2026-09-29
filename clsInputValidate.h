@@ -95,6 +95,17 @@ public:
 		return Number;
 	}
 
+	static float ReadFloatPositiveNumber(string ErrorMessage = "\n[X] Invalid Number, Please enter a positive Number: ")
+	{
+		float Number = 0;
+		while (!(cin >> Number) || Number <= 0)
+		{
+			ClearInputBuffer();
+			cout << ErrorMessage;
+		}
+		return Number;
+	}
+
 	static double ReadDblPositiveNumber(string ErrorMessage = "\n[X] Invalid Number, Please enter a positive Number: ")
 	{
 		double Number = 0;

@@ -9,6 +9,7 @@
 #include "clsInputValidate.h"
 
 
+
 using namespace std;
 
 
@@ -19,6 +20,7 @@ private:
 
 	static void _ReadUserInfo(clsUser& User)
 	{
+	
 		cout << "\nEnter First Name >> ";
 		User.FirstName = clsInputValidate::ReadString();
 
