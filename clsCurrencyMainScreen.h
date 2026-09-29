@@ -68,24 +68,28 @@ private:
             system("cls");
             _ShowCurrencyListScreen();
             _GoBackToCurrencyExchangeScreen();
+            break;
         }
         case enCurrencyMenueOptions::eFindCurrency:
         {
             system("cls");
             _ShowFindCurrencyScreen();
             _GoBackToCurrencyExchangeScreen();
+            break;
         }
         case enCurrencyMenueOptions::eUpdateRate:
         {
             system("cls");
             _ShowUpdateRateScreen();
             _GoBackToCurrencyExchangeScreen();
+            break;
         }
         case enCurrencyMenueOptions::eCurrencyCalculator:
         {
             system("cls");
             _ShowCurrencyCalculatorScreen();
             _GoBackToCurrencyExchangeScreen();
+            break;
         }
         case enCurrencyMenueOptions::eMainMenue:
         {
